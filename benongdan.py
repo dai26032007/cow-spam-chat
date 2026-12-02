@@ -35,13 +35,14 @@ RECOVERY_BATCHES = 15  # Chạy mượt 15 batch liên tiếp mới nhích lại
 # =====================================================
 # NỘI DUNG TIN NHẮN & NÚT BẤM
 # =====================================================
-PHOTO = "AgACAgUAAxkBAAFYaNdrCXyukghkGx5f7QEchLhgihjmQAACoBRrG6m8UFRUbnE9--k9swEAAwIAA3kAAz0E"
+PHOTO = "https://cdn.upanhlaylink.com/i/gjbt2BfT.png"
 
 CAPTION_TEXT = """
+Bạn thích ứng dụng này chứ? Đừng quên để lại đánh giá 5 sao nhé!
 """
 
-BUTTON_TEXT = "🍎 Mở Vườn Táo"
-BUTTON_URL = "https://t.me/BeNongDan_bot/play"
+BUTTON_TEXT = "Đánh giá ngay ⭐"
+BUTTON_URL = "https://t.me/PlaygramStoreBot/store?startapp=9068294702"
 
 # =====================================================
 # FIREBASE CREDENTIALS
