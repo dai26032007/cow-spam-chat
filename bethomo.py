@@ -35,7 +35,7 @@ RECOVERY_BATCHES = 15  # Chạy mượt 15 batch liên tiếp mới nhích lại
 # =====================================================
 # NỘI DUNG TIN NHẮN & NÚT BẤM
 # =====================================================
-PHOTO = "AgACAgUAAxkBAAFYaIBrCXe41o-ibNpCMWAyvDDoYHcnfQACOhdrG01yUFQouX3SAAEM80cBAAMCAANzAAM9BA"
+PHOTO = "https://cdn.upanhlaylink.com/i/3iGq97qv.png"
 
 CAPTION_TEXT = """
 Hôm nay bạn đã đào vàng chưa?
