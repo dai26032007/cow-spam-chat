@@ -89,6 +89,7 @@ if total == 0:
 # =====================================================
 rate_limit_lock = threading.Lock()
 pause_until = 0.0
+cached_file_id = None
 
 def wait_if_paused():
     while True:
@@ -109,32 +110,37 @@ def trigger_global_pause(retry_after):
 # HÀM GỬI CHO 1 USER
 # =====================================================
 def send_to_user(index, chat_id):
+    global cached_file_id
     uid_str = str(chat_id)
     try:
         chat_id_int = int(uid_str)
     except ValueError:
         return "invalid", uid_str, False, f"[{index}/{total}] ⚠️ ID không hợp lệ: {uid_str}"
 
-    payload = {
-        "chat_id": chat_id_int,
-        "photo": PHOTO,
-        "caption": CAPTION_TEXT,
-        "parse_mode": "HTML",
-        "reply_markup": {
-            "inline_keyboard": [[{"text": BUTTON_TEXT, "url": BUTTON_URL}]]
-        }
-    }
-
     hit_429 = False
 
     while True:
         wait_if_paused()
+
+        payload = {
+            "chat_id": chat_id_int,
+            "photo": cached_file_id or PHOTO,
+            "caption": CAPTION_TEXT,
+            "parse_mode": "HTML",
+            "reply_markup": {
+                "inline_keyboard": [[{"text": BUTTON_TEXT, "url": BUTTON_URL}]]
+            }
+        }
 
         try:
             response = session.post(API, json=payload, timeout=30)
             data = response.json()
 
             if data.get("ok"):
+                if not cached_file_id:
+                    photos = data.get("result", {}).get("photo")
+                    if photos:
+                        cached_file_id = photos[-1].get("file_id")
                 return "success", uid_str, hit_429, f"[{index}/{total}] ✅ {uid_str}"
 
             error_code = data.get("error_code")
