@@ -12,20 +12,6 @@ from firebase_admin import credentials, db
 # =====================================================
 BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN_3")
 FIREBASE_CREDENTIALS_JSON = os.getenv("FIREBASE_CREDENTIALS_JSON_3")
-DATABASE_URL = os.getenv(import os
-import json
-import time
-import threading
-import requests
-from concurrent.futures import ThreadPoolExecutor, as_completed
-import firebase_admin
-from firebase_admin import credentials, db
-
-# =====================================================
-# LOAD ENVIRONMENT VARIABLES (GITHUB SECRETS)
-# =====================================================
-BOT_TOKEN = os.getenv("TELEGRAM_BOT_TOKEN_3")
-FIREBASE_CREDENTIALS_JSON = os.getenv("FIREBASE_CREDENTIALS_JSON_3")
 DATABASE_URL = os.getenv(
     "FIREBASE_DATABASE_URL_3",
     "https://be-tho-mo-default-rtdb.asia-southeast1.firebasedatabase.app/"
